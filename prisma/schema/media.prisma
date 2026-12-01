@@ -1,0 +1,17 @@
+model MediaAsset {
+  id           String            @id @default(uuid())
+  publicId     String            @unique
+  url          String
+  secureUrl    String
+  resourceType MediaResourceType @default(IMAGE)
+  format       String?
+  bytes        Int?
+  width        Int?
+  height       Int?
+  folder       String?
+  originalName String?
+  createdAt    DateTime          @default(now())
+
+  @@index([resourceType, createdAt])
+  @@map("media_assets")
+}
