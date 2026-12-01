@@ -1,0 +1,17 @@
+model CmsSection {
+  id            String   @id @default(uuid())
+  key           String   @unique
+  page          String   @default("home")
+  title         String?
+  subtitle      String?
+  content       Json     @default("{}")
+  mediaUrl      String?
+  mediaPublicId String?
+  isPublished   Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([page, isPublished])
+  @@map("cms_sections")
+}
