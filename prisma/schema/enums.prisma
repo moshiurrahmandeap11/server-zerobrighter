@@ -1,0 +1,12 @@
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  ARCHIVED
+}
+
+enum MediaResourceType {
+  IMAGE
+  VIDEO
+  RAW
+}
