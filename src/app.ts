@@ -35,8 +35,9 @@ const corsOptions = {
     }
 
     const isVercelOrigin = /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin);
+    const isCustomDomain = /^https?:\/\/(?:[a-zA-Z0-9-]+\.)*moshiur\.pro(?::\d+)?$/.test(origin);
 
-    if (allowedOrigins.includes(origin) || isVercelOrigin) {
+    if (allowedOrigins.includes(origin) || isVercelOrigin || isCustomDomain) {
       return callback(null, true);
     }
 

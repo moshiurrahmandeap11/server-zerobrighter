@@ -5,17 +5,24 @@ import { sendResponse } from "../../shared/sendResponse.js";
 import { cookieUtils } from "../../utils/cookie.js";
 import { adminAuthService } from "./adminAuth.service.js";
 
+const ACCESS_COOKIE_MAX_AGE = 24 * 60 * 60 * 1000;
+const REFRESH_COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
 const login = catchAsync(async (req: Request, res: Response) => {
   const result = await adminAuthService.login(req.body);
 
-  cookieUtils.setCookie(res, "accessToken", result.accessToken);
-  cookieUtils.setCookie(res, "refreshToken", result.refreshToken);
+  cookieUtils.setCookie(res, "accessToken", result.accessToken, {
+    maxAge: ACCESS_COOKIE_MAX_AGE,
+  });
+  cookieUtils.setCookie(res, "refreshToken", result.refreshToken, {
+    maxAge: REFRESH_COOKIE_MAX_AGE,
+  });
 
   sendResponse(res, {
     httpStatusCode: status.OK,
     success: true,
     message: "Admin logged in successfully",
-    data: result,
+    data: { admin: result.admin },
   });
 });
 
@@ -24,14 +31,18 @@ const refreshToken = catchAsync(async (req: Request, res: Response) => {
     cookieUtils.getCookie(req, "refreshToken") || req.body?.refreshToken;
   const result = await adminAuthService.refreshAccessToken(token);
 
-  cookieUtils.setCookie(res, "accessToken", result.accessToken);
-  cookieUtils.setCookie(res, "refreshToken", result.refreshToken);
+  cookieUtils.setCookie(res, "accessToken", result.accessToken, {
+    maxAge: ACCESS_COOKIE_MAX_AGE,
+  });
+  cookieUtils.setCookie(res, "refreshToken", result.refreshToken, {
+    maxAge: REFRESH_COOKIE_MAX_AGE,
+  });
 
   sendResponse(res, {
     httpStatusCode: status.OK,
     success: true,
     message: "Access token refreshed successfully",
-    data: result,
+    data: { admin: result.admin },
   });
 });
 

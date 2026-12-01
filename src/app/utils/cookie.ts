@@ -1,7 +1,7 @@
 import { CookieOptions, Request, Response } from "express";
 import { env } from "../config/env.js";
 
-const isProd = env.NODE_ENV === "production";
+const isProd = env.NODE_ENV === "production" || process.env.VERCEL === "1";
 
 const setCookie = (
   res: Response,
