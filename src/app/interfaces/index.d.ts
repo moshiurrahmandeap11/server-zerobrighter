@@ -1,4 +1,4 @@
-import { IRequestAdmin } from "./requestAdmin.interface";
+import { IRequestAdmin } from "./requestAdmin.interface.js";
 
 declare global {
   namespace Express {

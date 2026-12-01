@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import status from "http-status";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import { cookieUtils } from "../../utils/cookie";
-import { adminAuthService } from "./adminAuth.service";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import { cookieUtils } from "../../utils/cookie.js";
+import { adminAuthService } from "./adminAuth.service.js";
 
 const login = catchAsync(async (req: Request, res: Response) => {
   const result = await adminAuthService.login(req.body);

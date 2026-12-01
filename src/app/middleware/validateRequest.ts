@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import z from "zod";
 import status from "http-status";
-import AppError from "../errorHelpers/AppError";
+import AppError from "../errorHelpers/AppError.js";
 
 export const validateRequest = (zodSchema: z.ZodObject<any>) => {
   return (req: Request, _res: Response, next: NextFunction) => {

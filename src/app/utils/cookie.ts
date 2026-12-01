@@ -1,5 +1,5 @@
 import { CookieOptions, Request, Response } from "express";
-import { env } from "../config/env";
+import { env } from "../config/env.js";
 
 const isProd = env.NODE_ENV === "production";
 

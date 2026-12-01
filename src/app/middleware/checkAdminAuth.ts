@@ -1,10 +1,10 @@
 import { NextFunction, Request, Response } from "express";
 import status from "http-status";
-import { env } from "../config/env";
-import AppError from "../errorHelpers/AppError";
-import { prisma } from "../lib/prisma";
-import { cookieUtils } from "../utils/cookie";
-import { jwtUtils } from "../utils/jwt";
+import { env } from "../config/env.js";
+import AppError from "../errorHelpers/AppError.js";
+import { prisma } from "../lib/prisma.js";
+import { cookieUtils } from "../utils/cookie.js";
+import { jwtUtils } from "../utils/jwt.js";
 
 export const checkAdminAuth = async (
   req: Request,

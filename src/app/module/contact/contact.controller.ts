@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import status from "http-status";
-import { ContactStatus } from "../../../generated/prisma";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import { contactService } from "./contact.service";
+import { ContactStatus } from "../../../generated/prisma/index.js";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import { contactService } from "./contact.service.js";
 
 const submitContact = catchAsync(async (req: Request, res: Response) => {
   const result = await contactService.submitContact(req.body);

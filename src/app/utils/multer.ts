@@ -1,5 +1,5 @@
 import multer from "multer";
-import AppError from "../errorHelpers/AppError";
+import AppError from "../errorHelpers/AppError.js";
 import status from "http-status";
 
 const ALLOWED_MIME_TYPES = new Set([

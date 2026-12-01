@@ -2,10 +2,10 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { Application, Request, Response } from "express";
 import path from "path";
-import { env } from "./app/config/env";
-import { globalErrorHandler } from "./app/middleware/globalErrorHandler";
-import { notFound } from "./app/middleware/notFound";
-import { IndexRoutes } from "./app/routes";
+import { env } from "./app/config/env.js";
+import { globalErrorHandler } from "./app/middleware/globalErrorHandler.js";
+import { notFound } from "./app/middleware/notFound.js";
+import { IndexRoutes } from "./app/routes/index.js";
 
 const app: Application = express();
 
@@ -34,7 +34,9 @@ const corsOptions = {
       return callback(null, true);
     }
 
-    if (allowedOrigins.includes(origin)) {
+    const isVercelOrigin = /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin);
+
+    if (allowedOrigins.includes(origin) || isVercelOrigin) {
       return callback(null, true);
     }
 

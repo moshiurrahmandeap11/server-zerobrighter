@@ -1,15 +1,15 @@
 import crypto from "crypto";
 import status from "http-status";
 import { SignOptions } from "jsonwebtoken";
-import { env } from "../../config/env";
-import AppError from "../../errorHelpers/AppError";
-import { prisma } from "../../lib/prisma";
-import { bcryptUtils } from "../../utils/bcrypt";
-import { jwtUtils } from "../../utils/jwt";
+import { env } from "../../config/env.js";
+import AppError from "../../errorHelpers/AppError.js";
+import { prisma } from "../../lib/prisma.js";
+import { bcryptUtils } from "../../utils/bcrypt.js";
+import { jwtUtils } from "../../utils/jwt.js";
 import {
   IAdminLoginPayload,
   IChangePasswordPayload,
-} from "./adminAuth.interface";
+} from "./adminAuth.interface.js";
 
 const hashToken = (token: string) =>
   crypto.createHash("sha256").update(token).digest("hex");

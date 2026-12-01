@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { checkAdminAuth } from "../../middleware/checkAdminAuth";
-import { validateRequest } from "../../middleware/validateRequest";
-import { serviceController } from "./service.controller";
-import { serviceValidation } from "./service.validation";
+import { checkAdminAuth } from "../../middleware/checkAdminAuth.js";
+import { validateRequest } from "../../middleware/validateRequest.js";
+import { serviceController } from "./service.controller.js";
+import { serviceValidation } from "./service.validation.js";
 
 const router = Router();
 

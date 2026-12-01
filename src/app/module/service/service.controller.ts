@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import status from "http-status";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import { serviceService } from "./service.service";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import { serviceService } from "./service.service.js";
 
 const getActiveServices = catchAsync(async (req: Request, res: Response) => {
   const featured =

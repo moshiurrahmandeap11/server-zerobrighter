@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { checkAdminAuth } from "../../middleware/checkAdminAuth";
-import { uploadMiddleware } from "../../utils/multer";
-import { uploadController } from "./upload.controller";
+import { checkAdminAuth } from "../../middleware/checkAdminAuth.js";
+import { uploadMiddleware } from "../../utils/multer.js";
+import { uploadController } from "./upload.controller.js";
 
 const router = Router();
 

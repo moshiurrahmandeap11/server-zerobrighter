@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { checkAdminAuth } from "../../middleware/checkAdminAuth";
-import { validateRequest } from "../../middleware/validateRequest";
-import { cmsController } from "./cms.controller";
-import { cmsValidation } from "./cms.validation";
+import { checkAdminAuth } from "../../middleware/checkAdminAuth.js";
+import { validateRequest } from "../../middleware/validateRequest.js";
+import { cmsController } from "./cms.controller.js";
+import { cmsValidation } from "./cms.validation.js";
 
 const router = Router();
 

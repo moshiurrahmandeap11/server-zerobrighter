@@ -1,12 +1,12 @@
 import status from "http-status";
-import { MediaResourceType } from "../../../generated/prisma";
-import AppError from "../../errorHelpers/AppError";
+import { MediaResourceType } from "../../../generated/prisma/index.js";
+import AppError from "../../errorHelpers/AppError.js";
 import {
   deleteFromCloudinary,
   uploadBufferToCloudinary,
-} from "../../lib/cloudinary";
-import { prisma } from "../../lib/prisma";
-import { IUploadQuery } from "./upload.interface";
+} from "../../lib/cloudinary.js";
+import { prisma } from "../../lib/prisma.js";
+import { IUploadQuery } from "./upload.interface.js";
 
 const mapResourceType = (type?: string): MediaResourceType => {
   if (type === "video") return MediaResourceType.VIDEO;

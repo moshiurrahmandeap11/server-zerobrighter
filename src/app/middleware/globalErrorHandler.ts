@@ -2,18 +2,18 @@
 import { NextFunction, Request, Response } from "express";
 import status from "http-status";
 import z from "zod";
-import { Prisma } from "../../generated/prisma/client";
-import { env } from "../config/env";
-import AppError from "../errorHelpers/AppError";
+import { Prisma } from "../../generated/prisma/client.js";
+import { env } from "../config/env.js";
+import AppError from "../errorHelpers/AppError.js";
 import {
   handlePrismaClientKnownRequestError,
   handlePrismaClientUnknownError,
   handlePrismaClientValidationError,
   handlerPrismaClientInitializationError,
   handlerPrismaClientRustPanicError,
-} from "../errorHelpers/handlePrismaErrors";
-import { handleZodError } from "../errorHelpers/handleZodError";
-import { TErrorResponse, TErrorSources } from "../interfaces/error.interface";
+} from "../errorHelpers/handlePrismaErrors.js";
+import { handleZodError } from "../errorHelpers/handleZodError.js";
+import { TErrorResponse, TErrorSources } from "../interfaces/error.interface.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const globalErrorHandler = async (

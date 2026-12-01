@@ -1,4 +1,4 @@
-import { ContactStatus } from "../../../generated/prisma";
+import { ContactStatus } from "../../../generated/prisma/index.js";
 
 export interface IContactCreate {
   name: string;

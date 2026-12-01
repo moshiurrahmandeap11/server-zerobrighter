@@ -1,13 +1,13 @@
 import ejs from "ejs";
 import status from "http-status";
 import path from "path";
-import AppError from "../../errorHelpers/AppError";
-import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelpers/AppError.js";
+import { prisma } from "../../lib/prisma.js";
 import {
   IContactCreate,
   IContactQuery,
   IContactUpdateStatus,
-} from "./contact.interface";
+} from "./contact.interface.js";
 
 const submitContact = async (payload: IContactCreate) => {
   const submission = await prisma.contactSubmission.create({

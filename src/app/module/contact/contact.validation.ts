@@ -1,5 +1,5 @@
 import z from "zod";
-import { ContactStatus } from "../../../generated/prisma";
+import { ContactStatus } from "../../../generated/prisma/index.js";
 
 const createContactSchema = z.object({
   name: z.string().trim().min(2, "Name is required").max(120),

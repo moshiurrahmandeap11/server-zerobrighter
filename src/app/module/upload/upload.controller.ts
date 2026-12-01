@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import status from "http-status";
-import { MediaResourceType } from "../../../generated/prisma";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import { uploadService } from "./upload.service";
+import { MediaResourceType } from "../../../generated/prisma/index.js";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import { uploadService } from "./upload.service.js";
 
 const uploadFile = catchAsync(async (req: Request, res: Response) => {
   const folder =

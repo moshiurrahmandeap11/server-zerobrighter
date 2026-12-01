@@ -1,8 +1,8 @@
 import status from "http-status";
-import { Prisma } from "../../../generated/prisma";
-import AppError from "../../errorHelpers/AppError";
-import { prisma } from "../../lib/prisma";
-import { IServiceCreate, IServiceUpdate } from "./service.interface";
+import { Prisma } from "../../../generated/prisma/index.js";
+import AppError from "../../errorHelpers/AppError.js";
+import { prisma } from "../../lib/prisma.js";
+import { IServiceCreate, IServiceUpdate } from "./service.interface.js";
 
 const slugify = (value: string) =>
   value

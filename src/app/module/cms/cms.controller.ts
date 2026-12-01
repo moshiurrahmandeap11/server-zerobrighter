@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import status from "http-status";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import { cmsService } from "./cms.service";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import { cmsService } from "./cms.service.js";
 
 const getPublishedSections = catchAsync(async (req: Request, res: Response) => {
   const page = typeof req.query.page === "string" ? req.query.page : undefined;

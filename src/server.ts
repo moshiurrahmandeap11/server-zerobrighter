@@ -1,6 +1,6 @@
 import { Server } from "http";
-import app from "./app";
-import { env } from "./app/config/env";
+import app from "./app.js";
+import { env } from "./app/config/env.js";
 
 const PORT = env.PORT || 7060;
 let server: Server;

@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { adminAuthRoutes } from "../module/adminAuth/adminAuth.route";
-import { cmsRoutes } from "../module/cms/cms.route";
-import { contactRoutes } from "../module/contact/contact.route";
-import { serviceRoutes } from "../module/service/service.route";
-import { uploadRoutes } from "../module/upload/upload.route";
+import { adminAuthRoutes } from "../module/adminAuth/adminAuth.route.js";
+import { cmsRoutes } from "../module/cms/cms.route.js";
+import { contactRoutes } from "../module/contact/contact.route.js";
+import { serviceRoutes } from "../module/service/service.route.js";
+import { uploadRoutes } from "../module/upload/upload.route.js";
 
 const router = Router();
 

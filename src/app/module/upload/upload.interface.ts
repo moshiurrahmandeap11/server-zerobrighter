@@ -1,4 +1,4 @@
-import { MediaResourceType } from "../../../generated/prisma";
+import { MediaResourceType } from "../../../generated/prisma/index.js";
 
 export interface IUploadQuery {
   page?: number;
