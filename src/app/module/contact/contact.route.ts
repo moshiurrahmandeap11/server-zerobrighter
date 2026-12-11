@@ -1,14 +1,22 @@
 import { Router } from "express";
 import { checkAdminAuth } from "../../middleware/checkAdminAuth.js";
+import { createRateLimiter } from "../../middleware/rateLimit.js";
 import { validateRequest } from "../../middleware/validateRequest.js";
 import { contactController } from "./contact.controller.js";
 import { contactValidation } from "./contact.validation.js";
 
 const router = Router();
 
+const contactRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: "Too many contact submissions, please try again later.",
+});
+
 // Public route
 router.post(
   "/",
+  contactRateLimiter,
   validateRequest(contactValidation.createContactSchema),
   contactController.submitContact
 );
