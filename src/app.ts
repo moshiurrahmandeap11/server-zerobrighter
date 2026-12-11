@@ -9,6 +9,16 @@ import { IndexRoutes } from "./app/routes/index.js";
 
 const app: Application = express();
 
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
+
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
+
 app.set("view engine", "ejs");
 app.set("views", path.join(process.cwd(), "src/app/templates"));
 
@@ -30,14 +40,16 @@ const corsOptions = {
     origin: string | undefined,
     callback: (err: Error | null, allow?: boolean) => void
   ) => {
-    if (!origin || origin === "null" || origin === "undefined") {
+    if (!origin) {
       return callback(null, true);
     }
 
-    const isVercelOrigin = /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin);
-    const isCustomDomain = /^https?:\/\/(?:[a-zA-Z0-9-]+\.)*moshiur\.pro(?::\d+)?$/.test(origin);
+    const isCustomDomain =
+      env.NODE_ENV === "production"
+        ? /^https:\/\/(?:[a-zA-Z0-9-]+\.)*moshiur\.pro(?::\d+)?$/.test(origin)
+        : /^https?:\/\/(?:[a-zA-Z0-9-]+\.)*moshiur\.pro(?::\d+)?$/.test(origin);
 
-    if (allowedOrigins.includes(origin) || isVercelOrigin || isCustomDomain) {
+    if (allowedOrigins.includes(origin) || isCustomDomain) {
       return callback(null, true);
     }
 
@@ -71,7 +83,7 @@ app.get("/", (_req: Request, res: Response) => {
   });
 });
 
-app.use(globalErrorHandler);
 app.use(notFound);
+app.use(globalErrorHandler);
 
 export default app;
