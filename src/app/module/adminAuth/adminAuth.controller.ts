@@ -3,10 +3,11 @@ import status from "http-status";
 import { catchAsync } from "../../shared/catchAsync.js";
 import { sendResponse } from "../../shared/sendResponse.js";
 import { cookieUtils } from "../../utils/cookie.js";
-import { adminAuthService } from "./adminAuth.service.js";
+import { env } from "../../config/env.js";
+import { adminAuthService, parseExpiryMs } from "./adminAuth.service.js";
 
-const ACCESS_COOKIE_MAX_AGE = 24 * 60 * 60 * 1000;
-const REFRESH_COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+const ACCESS_COOKIE_MAX_AGE = parseExpiryMs(env.ACCESS_TOKEN_EXPIRES_IN);
+const REFRESH_COOKIE_MAX_AGE = parseExpiryMs(env.REFRESH_TOKEN_EXPIRES_IN);
 
 const login = catchAsync(async (req: Request, res: Response) => {
   const result = await adminAuthService.login(req.body);
