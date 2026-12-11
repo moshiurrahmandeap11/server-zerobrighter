@@ -16,7 +16,24 @@ const updateContactStatusSchema = z.object({
   adminNotes: z.string().trim().max(2000).optional(),
 });
 
+const getSubmissionsQuerySchema = z.object({
+  page: z.coerce
+    .number()
+    .finite()
+    .transform((n) => Math.trunc(n))
+    .pipe(z.number().int().min(1))
+    .optional(),
+  limit: z.coerce
+    .number()
+    .finite()
+    .transform((n) => Math.trunc(n))
+    .pipe(z.number().int().min(1).max(100))
+    .optional(),
+  status: z.nativeEnum(ContactStatus).optional(),
+});
+
 export const contactValidation = {
   createContactSchema,
   updateContactStatusSchema,
+  getSubmissionsQuerySchema,
 };
