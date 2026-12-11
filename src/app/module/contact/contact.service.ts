@@ -1,6 +1,4 @@
-import ejs from "ejs";
 import status from "http-status";
-import path from "path";
 import AppError from "../../errorHelpers/AppError.js";
 import { prisma } from "../../lib/prisma.js";
 import {
@@ -22,22 +20,8 @@ const submitContact = async (payload: IContactCreate) => {
     },
   });
 
-  const templatePath = path.join(
-    process.cwd(),
-    "src/app/templates/contact-confirmation.ejs"
-  );
-
-  const confirmationHtml = await ejs.renderFile(templatePath, {
-    name: submission.name,
-    subject: submission.subject,
-    serviceInterest: submission.serviceInterest,
-    submissionId: submission.id,
-    submittedAt: submission.createdAt.toISOString(),
-  });
-
   return {
     submission,
-    confirmationHtml,
   };
 };
 
