@@ -8,7 +8,6 @@ const ALLOWED_MIME_TYPES = new Set([
   "image/png",
   "image/webp",
   "image/gif",
-  "image/svg+xml",
   // Videos
   "video/mp4",
   "video/webm",
@@ -23,7 +22,7 @@ const ALLOWED_MIME_TYPES = new Set([
 export const uploadMiddleware = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 50 * 1024 * 1024, // 50 MB max (supports videos/files)
+    fileSize: 4 * 1024 * 1024, // 4 MB max (safe under Vercel 4.5 MB limit)
   },
   fileFilter: (_req, file, cb) => {
     if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
