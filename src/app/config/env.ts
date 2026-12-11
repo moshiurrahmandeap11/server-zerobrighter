@@ -41,7 +41,7 @@ const loadEnvVariables = (): EnvConfig => {
   });
 
   return {
-    NODE_ENV: process.env.NODE_ENV || "production",
+    NODE_ENV: process.env.NODE_ENV || "development",
     PORT: process.env.PORT || "7060",
     DATABASE_URL: process.env.DATABASE_URL as string,
     ACCESS_TOKEN_SECRET: process.env.ACCESS_TOKEN_SECRET as string,
