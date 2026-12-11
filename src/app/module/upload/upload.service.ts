@@ -27,22 +27,32 @@ const uploadFile = async (
     resource_type: "auto",
   });
 
-  const asset = await prisma.mediaAsset.create({
-    data: {
-      publicId: uploaded.public_id,
-      url: uploaded.url,
-      secureUrl: uploaded.secure_url,
-      resourceType: mapResourceType(uploaded.resource_type),
-      format: uploaded.format || null,
-      bytes: uploaded.bytes || null,
-      width: uploaded.width || null,
-      height: uploaded.height || null,
-      folder: folder || "zero-brighter",
-      originalName: file.originalname,
-    },
-  });
+  try {
+    const asset = await prisma.mediaAsset.create({
+      data: {
+        publicId: uploaded.public_id,
+        url: uploaded.url,
+        secureUrl: uploaded.secure_url,
+        resourceType: mapResourceType(uploaded.resource_type),
+        format: uploaded.format || null,
+        bytes: uploaded.bytes || null,
+        width: uploaded.width || null,
+        height: uploaded.height || null,
+        folder: folder || "zero-brighter",
+        originalName: file.originalname,
+      },
+    });
 
-  return asset;
+    return asset;
+  } catch (error) {
+    const cloudinaryType = mapResourceType(
+      uploaded.resource_type
+    ).toLowerCase() as "image" | "video" | "raw";
+    await deleteFromCloudinary(uploaded.public_id, cloudinaryType).catch(
+      () => {}
+    );
+    throw error;
+  }
 };
 
 const getAssets = async (query: IUploadQuery) => {
