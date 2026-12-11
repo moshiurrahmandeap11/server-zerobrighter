@@ -14,8 +14,12 @@ import {
 const hashToken = (token: string) =>
   crypto.createHash("sha256").update(token).digest("hex");
 
-const parseExpiryMs = (expiresIn: string): number => {
-  const match = expiresIn.match(/^(\d+)([smhd])$/);
+export const parseExpiryMs = (expiresIn: string): number => {
+  const trimmed = expiresIn.trim();
+  if (/^\d+$/.test(trimmed)) {
+    return Number(trimmed) * 1000;
+  }
+  const match = trimmed.match(/^(\d+)([smhdw])$/);
   if (!match) return 7 * 24 * 60 * 60 * 1000;
   const value = Number(match[1]);
   const unit = match[2];
@@ -24,6 +28,7 @@ const parseExpiryMs = (expiresIn: string): number => {
     m: 60 * 1000,
     h: 60 * 60 * 1000,
     d: 24 * 60 * 60 * 1000,
+    w: 7 * 24 * 60 * 60 * 1000,
   };
   return value * (multipliers[unit] || 86400000);
 };
@@ -37,6 +42,7 @@ const issueTokens = async (admin: {
     adminId: admin.id,
     email: admin.email,
     name: admin.name,
+    jti: crypto.randomUUID(),
   };
 
   const accessToken = jwtUtils.createToken(payload, env.ACCESS_TOKEN_SECRET, {
@@ -79,19 +85,19 @@ const login = async (payload: IAdminLoginPayload) => {
     throw new AppError(status.UNAUTHORIZED, "Invalid email or password");
   }
 
-  await prisma.admin.update({
+  const updatedAdmin = await prisma.admin.update({
     where: { id: admin.id },
     data: { lastLoginAt: new Date() },
   });
 
-  const tokens = await issueTokens(admin);
+  const tokens = await issueTokens(updatedAdmin);
 
   return {
     admin: {
-      id: admin.id,
-      email: admin.email,
-      name: admin.name,
-      lastLoginAt: admin.lastLoginAt,
+      id: updatedAdmin.id,
+      email: updatedAdmin.email,
+      name: updatedAdmin.name,
+      lastLoginAt: updatedAdmin.lastLoginAt,
     },
     ...tokens,
   };
@@ -113,19 +119,34 @@ const refreshAccessToken = async (refreshToken?: string) => {
     include: { admin: true },
   });
 
-  if (
-    !storedToken ||
-    storedToken.revokedAt ||
-    storedToken.expiresAt < new Date() ||
-    !storedToken.admin.isActive
-  ) {
+  if (!storedToken) {
     throw new AppError(status.UNAUTHORIZED, "Refresh token is no longer valid");
   }
 
-  await prisma.adminRefreshToken.update({
-    where: { id: storedToken.id },
+  if (storedToken.revokedAt) {
+    await prisma.adminRefreshToken.updateMany({
+      where: { adminId: storedToken.adminId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+    throw new AppError(status.UNAUTHORIZED, "Refresh token is no longer valid");
+  }
+
+  if (storedToken.expiresAt < new Date() || !storedToken.admin.isActive) {
+    throw new AppError(status.UNAUTHORIZED, "Refresh token is no longer valid");
+  }
+
+  const revoked = await prisma.adminRefreshToken.updateMany({
+    where: { id: storedToken.id, revokedAt: null },
     data: { revokedAt: new Date() },
   });
+
+  if (revoked.count === 0) {
+    await prisma.adminRefreshToken.updateMany({
+      where: { adminId: storedToken.adminId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+    throw new AppError(status.UNAUTHORIZED, "Refresh token is no longer valid");
+  }
 
   const tokens = await issueTokens(storedToken.admin);
 
@@ -186,10 +207,16 @@ const changePassword = async (
   }
 
   const newHash = await bcryptUtils.hash(payload.newPassword);
-  await prisma.admin.update({
-    where: { id: adminId },
-    data: { passwordHash: newHash },
-  });
+  await prisma.$transaction([
+    prisma.admin.update({
+      where: { id: adminId },
+      data: { passwordHash: newHash },
+    }),
+    prisma.adminRefreshToken.updateMany({
+      where: { adminId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    }),
+  ]);
 };
 
 export const adminAuthService = {
