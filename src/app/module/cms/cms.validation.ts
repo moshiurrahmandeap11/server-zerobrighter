@@ -28,7 +28,17 @@ const upsertCmsSchema = z.object({
   sortOrder: z.number().int().optional(),
 });
 
+const cmsKeyParamSchema = z.object({
+  key: z
+    .string()
+    .trim()
+    .min(2)
+    .max(100)
+    .regex(/^[a-z0-9-_]+$/, "Key must be lowercase alphanumeric with - or _"),
+});
+
 export const cmsValidation = {
   createCmsSchema,
   upsertCmsSchema,
+  cmsKeyParamSchema,
 };
