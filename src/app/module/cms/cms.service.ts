@@ -1,6 +1,7 @@
 import status from "http-status";
 import { Prisma } from "../../../generated/prisma/index.js";
 import AppError from "../../errorHelpers/AppError.js";
+import { deleteFromCloudinary } from "../../lib/cloudinary.js";
 import { prisma } from "../../lib/prisma.js";
 import { ICmsSectionCreate, ICmsSectionUpdate } from "./cms.interface.js";
 
@@ -88,6 +89,13 @@ const deleteSection = async (id: string) => {
   const existing = await prisma.cmsSection.findUnique({ where: { id } });
   if (!existing) {
     throw new AppError(status.NOT_FOUND, "CMS section not found");
+  }
+  if (existing.mediaPublicId) {
+    try {
+      await deleteFromCloudinary(existing.mediaPublicId, "image");
+    } catch {
+      // Best-effort cleanup
+    }
   }
   await prisma.cmsSection.delete({ where: { id } });
 };
