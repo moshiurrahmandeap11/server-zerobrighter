@@ -22,6 +22,11 @@ router.post(
 router.put(
   "/:key",
   checkAdminAuth,
+  (req, _res, next) => {
+    const parsed = cmsValidation.cmsKeyParamSchema.safeParse(req.params);
+    if (!parsed.success) return next(parsed.error);
+    next();
+  },
   validateRequest(cmsValidation.upsertCmsSchema),
   cmsController.upsertByKey
 );
