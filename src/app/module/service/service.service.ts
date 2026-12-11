@@ -1,15 +1,18 @@
 import status from "http-status";
 import { Prisma } from "../../../generated/prisma/index.js";
 import AppError from "../../errorHelpers/AppError.js";
+import { deleteFromCloudinary } from "../../lib/cloudinary.js";
 import { prisma } from "../../lib/prisma.js";
 import { IServiceCreate, IServiceUpdate } from "./service.interface.js";
 
-const slugify = (value: string) =>
-  value
+const slugify = (value: string) => {
+  const base = value
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+  return base || `service-${Date.now()}`;
+};
 
 const getActiveServices = async (featured?: boolean) => {
   return prisma.service.findMany({
@@ -117,6 +120,13 @@ const deleteService = async (id: string) => {
   const existing = await prisma.service.findUnique({ where: { id } });
   if (!existing) {
     throw new AppError(status.NOT_FOUND, "Service not found");
+  }
+  if (existing.coverPublicId) {
+    try {
+      await deleteFromCloudinary(existing.coverPublicId, "image");
+    } catch {
+      // Best-effort cleanup
+    }
   }
   await prisma.service.delete({ where: { id } });
 };
