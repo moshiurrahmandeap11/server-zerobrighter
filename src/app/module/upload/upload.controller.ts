@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import status from "http-status";
-import { MediaResourceType } from "../../../generated/prisma/index.js";
 import { catchAsync } from "../../shared/catchAsync.js";
 import { sendResponse } from "../../shared/sendResponse.js";
 import { uploadService } from "./upload.service.js";
+import { uploadValidation } from "./upload.validation.js";
 
 const uploadFile = catchAsync(async (req: Request, res: Response) => {
   const folder =
@@ -19,11 +19,11 @@ const uploadFile = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getAssets = catchAsync(async (req: Request, res: Response) => {
-  const resourceType = req.query.resourceType as MediaResourceType | undefined;
+  const query = uploadValidation.getAssetsQuerySchema.parse(req.query);
   const result = await uploadService.getAssets({
-    page: Number(req.query.page) || 1,
-    limit: Number(req.query.limit) || 20,
-    resourceType,
+    page: query.page ?? 1,
+    limit: query.limit ?? 20,
+    resourceType: query.resourceType,
   });
 
   sendResponse(res, {
