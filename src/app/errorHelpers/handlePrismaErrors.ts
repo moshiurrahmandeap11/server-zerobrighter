@@ -1,5 +1,5 @@
 import status from "http-status";
-import { Prisma } from "../../generated/prisma/client.js";
+import { Prisma } from "../../generated/prisma/index.js";
 import { TErrorResponse, TErrorSources } from "../interfaces/error.interface.js";
 
 export const handlePrismaClientKnownRequestError = (
